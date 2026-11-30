@@ -39,8 +39,6 @@ jobs:
       - run: scripts/check-uq-native.sh
       # Every source file is within 400 lines of code (uQ's uq-loc)
       - run: scripts/check-loc.sh
-      - name: uQ Settings page
-        run: QT_QPA_PLATFORM=offscreen /usr/lib/qt6/bin/qmltestrunner -import tests/uq/stub -input tests/uq/tst_page.qml
       - name: The window plays a file and answers over MPRIS
         run: sh tests/gui/smoke.sh build shots
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -49,3 +47,13 @@ jobs:
           name: smoke-shots
           path: shots/
           if-no-files-found: ignore
+
+  # The uQ Settings page (uq/): its QML tests against uQ's page test kit (tests/uq, pinned in
+  # uq/native.toml), and uqctl's own check of the uq/ folder. The job is uQ's, called here;
+  # `uq-tag` is the uQ release whose uqctl does the check. The Node tests run in `logic` above.
+  uq:
+    name: uQ Settings page
+    uses: asafelobotomy/uq/.github/workflows/app-page-check.yml@f3c8b72a2aacac057f4a8e5ba566392010b84453 # main after uq#247
+    with:
+      uq-tag: v0.3.51
+      node-tests: ''
