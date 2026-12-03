@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.6 — 2026-12-03
+
+- **The AUR package says which versions of uQ's family it works with.** The 0.1.5 package was cut before that line was added, so `reelo` and `reelo-bin` on the AUR declared no conflicts with older uQ packages; this release carries it (found in the 2026-12-03 audit).
+- The AUR package no longer runs the test suite while it installs, and a prebuilt `reelo-bin` is built with each release.
+
 ## 0.1.5 — 2026-11-22
 
 - **reelo follows uQ's Reduce motion** and takes its look from uQ's shared theme base. `qml/Theme.qml` is now `UqThemeBase` (vendored unchanged from uQ's `native/uq-consts`, uq-consts 1.0.0), so its colours, corners, type scale and speeds are the same as uQ's other apps. Headings are 1.5× the body size (was 1.6×), small text is 1 pt below the body (was 1.5 pt), and inner corners use `radiusControl`.
