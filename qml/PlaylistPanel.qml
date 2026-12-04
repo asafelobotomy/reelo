@@ -58,16 +58,17 @@ Rectangle {
                 onClicked: App.playAt(index)
                 Accessible.name: title
 
-                background: Rectangle {
-                    radius: Theme.radiusControl
-                    color: row.isCurrent ? Qt.alpha(Theme.accent, 0.22)
-                         : row.hovered ? Theme.surfaceAlt : "transparent"
+                background: UqPick {
+                    id: pick
+                    selected: row.isCurrent
+                    hovered: row.hovered
+                    focused: row.visualFocus
                 }
                 contentItem: RowLayout {
                     spacing: 8
                     Label {
                         text: row.index + 1
-                        color: row.isCurrent ? Theme.accent : Theme.textMuted
+                        color: pick.inkMuted
                         font.family: Theme.fontUi
                         font.pointSize: Theme.smallSize
                         font.features: { "tnum": 1 }
@@ -78,7 +79,7 @@ Rectangle {
                         Layout.fillWidth: true
                         text: row.title
                         elide: Text.ElideMiddle
-                        color: row.isCurrent ? Theme.accent : Theme.text
+                        color: pick.ink
                         font.family: Theme.fontUi
                         font.pointSize: Theme.bodySize
                         font.weight: row.isCurrent ? Font.DemiBold : Font.Normal

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.7 — 2026-12-04
+
+- **A choice looks the same as everywhere in uQ.** The item playing in the queue and the chosen subtitle or audio track are a solid fill in the accent colour with a frame. The row or menu entry under the pointer or the keyboard is the same fill and frame seen through, on the start page's recent list too (uQ's `UqPick`, from `uq-consts` 1.1.0).
+
 ## 0.1.6 — 2026-12-03
 
 - **The AUR package says which versions of uQ's family it works with.** The 0.1.5 package was cut before that line was added, so `reelo` and `reelo-bin` on the AUR declared no conflicts with older uQ packages; this release carries it (found in the 2026-12-03 audit).

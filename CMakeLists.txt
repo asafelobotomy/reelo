@@ -49,6 +49,8 @@ qt_add_qml_module(reelo
     QML_FILES
         qml/Main.qml
         qml/Theme.qml
+        qml/UqMenuItem.qml
+        qml/UqPick.qml
         qml/UqThemeBase.qml
         qml/Home.qml
         qml/Controls.qml
