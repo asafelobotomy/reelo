@@ -114,10 +114,10 @@ Rectangle {
                     onClicked: App.open([modelData.path])
                     Accessible.name: modelData.name
 
-                    background: Rectangle {
+                    background: UqPick {
                         radius: Theme.radius - 3
-                        color: row.hovered ? Theme.surfaceAlt : "transparent"
-                        Behavior on color { ColorAnimation { duration: Theme.motionFast } }
+                        hovered: row.hovered
+                        focused: row.visualFocus
                     }
                     contentItem: RowLayout {
                         spacing: 12

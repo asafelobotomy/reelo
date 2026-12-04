@@ -5,6 +5,7 @@ import "logic.js" as Logic
 // A menu of the subtitle or audio tracks, with "Off" for subtitles.
 Menu {
     id: menu
+    delegate: UqMenuItem {}
     property string type: "sub"
     property var tracks: []
     signal pick(int id)
@@ -14,7 +15,7 @@ Menu {
 
     Instantiator {
         model: menu.type === "sub" ? 1 : 0
-        delegate: MenuItem {
+        delegate: UqMenuItem {
             text: qsTr("Off")
             checkable: true
             checked: menu.current === 0
@@ -25,7 +26,7 @@ Menu {
     }
     Instantiator {
         model: menu.list
-        delegate: MenuItem {
+        delegate: UqMenuItem {
             required property var modelData
             text: Logic.trackLabel(modelData)
             checkable: true
@@ -35,7 +36,7 @@ Menu {
         onObjectAdded: (i, o) => menu.addItem(o)
         onObjectRemoved: (i, o) => menu.removeItem(o)
     }
-    MenuItem {
+    UqMenuItem {
         text: menu.type === "sub" ? qsTr("No subtitles in this file") : qsTr("No audio tracks")
         enabled: false
         visible: menu.list.length === 0
