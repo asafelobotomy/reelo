@@ -79,6 +79,8 @@ sh tests/gui/smoke.sh build                  # plays a file under Xvfb, checks M
 
 On Arch: `paru -S reelo` (AUR). Releases are tagged by CI when `VERSION` changes on main.
 
+On other distributions: each release has `reelo.flatpak` (Flathub's KDE runtime, with libmpv and yt-dlp built in). Install it with `flatpak install --user reelo.flatpak`. It follows uQ's theme when uQ is there. `packaging/flatpak/` holds the manifest; CI builds it and checks that it opens a window.
+
 ## Licence
 
 GPL-3.0-or-later (libmpv as built by most distributions is GPL).
