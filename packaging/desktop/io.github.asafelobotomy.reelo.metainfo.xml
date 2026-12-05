@@ -17,6 +17,9 @@
   </developer>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.2.0" date="2026-12-05">
+      <description><p>Builds for other distributions: a Flatpak and an AppImage attached to each release, both launch-tested in CI and following uQ's theme.</p></description>
+    </release>
     <release version="0.1.7" date="2026-12-04">
       <description><p>The item playing and the chosen track are a solid accent fill with a frame and a hovered entry is the same seen through, as everywhere in uQ.</p></description>
     </release>
