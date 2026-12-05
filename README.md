@@ -81,6 +81,8 @@ On Arch: `paru -S reelo` (AUR). Releases are tagged by CI when `VERSION` changes
 
 On other distributions: each release has `reelo.flatpak` (Flathub's KDE runtime, with libmpv and yt-dlp built in). Install it with `flatpak install --user reelo.flatpak`. It follows uQ's theme when uQ is there. `packaging/flatpak/` holds the manifest; CI builds it and checks that it opens a window.
 
+Or the AppImage: each release also has `reelo-x86_64.AppImage`, one file that runs on any x86_64 distribution (built on Arch with every library it needs, the C library included). Make it executable and run it. It follows uQ's theme too, but it doesn't add itself to the app menu or the file associations; an AppImage manager such as Gear Lever does that. Play video pages (YouTube and the like) needs `yt-dlp` installed on the system. `packaging/appimage/` holds the build; CI builds it on Arch and checks that it opens a window on Ubuntu.
+
 ## Licence
 
 GPL-3.0-or-later (libmpv as built by most distributions is GPL).
