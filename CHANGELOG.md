@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **A Flatpak for other distributions.** Each release gets `reelo.flatpak`, built on Flathub's KDE runtime (6.11). libmpv, its helpers and yt-dlp are built into it. CI builds it on every pull request, installs it and checks that it opens a window and follows a uQ theme change. The AUR package stays the way to install on Arch.
+- **uq-theme 1.2.0.** Inside a Flatpak the app reads uQ's theme from the host's `~/.local/state/uq`, not its own sandbox folder.
+
 ## 0.1.7 — 2026-12-04
 
 - **A choice looks the same as everywhere in uQ.** The item playing in the queue and the chosen subtitle or audio track are a solid fill in the accent colour with a frame. The row or menu entry under the pointer or the keyboard is the same fill and frame seen through, on the start page's recent list too (uQ's `UqPick`, from `uq-consts` 1.1.0).
