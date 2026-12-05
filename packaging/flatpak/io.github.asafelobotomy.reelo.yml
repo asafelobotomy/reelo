@@ -13,8 +13,10 @@ finish-args:
   - --socket=fallback-x11
   - --socket=pulseaudio
   - --device=dri
-  # A player opens files from anywhere (and the files next to the one opened), read-only.
+  # A player opens files from anywhere (and the files next to the one opened), read-only; the
+  # home folder is writable for "Make default player" (~/.config/mimeapps.list).
   - --filesystem=host:ro
+  - --filesystem=home
   - --filesystem=xdg-run/pipewire-0:ro
   # uQ's theme (tokens.json). The folder above theme/: uqd swaps theme/ on every change.
   - --filesystem=~/.local/state/uq:ro
