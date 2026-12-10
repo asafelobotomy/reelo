@@ -19,7 +19,7 @@ qt_standard_project_setup(REQUIRES 6.5)
 # Everything that needs no window or libmpv: settings, playlist, library, theme tokens, default
 # app. The CLI subcommands and the tests use only this.
 add_library(reelo_core STATIC
-    src/config.cpp src/config.h
+    src/config.cpp src/uqsettings.cpp src/uqsettings.h src/uqmimeapps.cpp src/uqmimeapps.h src/config.h
     src/media.cpp src/media.h
     src/playlist.cpp src/playlist.h
     src/library.cpp src/library.h

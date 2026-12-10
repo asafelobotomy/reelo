@@ -25,3 +25,7 @@ dir = "tests/uq"
 [uq-qml]
 version = "1.0.0"
 files = ["qml/UqMenuItem.qml", "qml/IconButton.qml", "qml/PillButton.qml"]
+
+[uq-qtapp]
+version = "1.0.0"
+files = ["src/uqsettings.h", "src/uqsettings.cpp", "src/uqmimeapps.h", "src/uqmimeapps.cpp"]
