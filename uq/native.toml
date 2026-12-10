@@ -1,7 +1,7 @@
 # uQ kits this repo vendors unchanged (uQ's native/README.md). CI: scripts/check-uq-native.sh
 
 [uq-consts]
-version = "1.1.0"
+version = "1.2.0"
 files = ["qml/UqThemeBase.qml", "qml/UqPick.qml"]
 
 [uq-theme]
@@ -21,3 +21,15 @@ files = ["scripts/check-loc.sh"]
 [uq-pagetest]
 version = "1.0.0"
 dir = "tests/uq"
+
+[uq-qml]
+version = "1.0.0"
+files = ["qml/UqMenuItem.qml", "qml/IconButton.qml", "qml/PillButton.qml"]
+
+[uq-qtapp]
+version = "1.0.0"
+files = ["src/uqsettings.h", "src/uqsettings.cpp", "src/uqmimeapps.h", "src/uqmimeapps.cpp"]
+
+[uq-aur]
+version = "1.0.0"
+files = ["scripts/aur-files.sh"]
