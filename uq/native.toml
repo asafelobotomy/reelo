@@ -21,3 +21,7 @@ files = ["scripts/check-loc.sh"]
 [uq-pagetest]
 version = "1.0.0"
 dir = "tests/uq"
+
+[uq-qml]
+version = "1.0.0"
+files = ["qml/UqMenuItem.qml", "qml/IconButton.qml", "qml/PillButton.qml"]
