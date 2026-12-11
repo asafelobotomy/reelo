@@ -95,11 +95,19 @@ SettingsPage {
         });
     }
 
+    headerItems: [
+        QQC2.Button {
+            text: "Open reelo"
+            onClicked: page.ctx.openApp("io.github.asafelobotomy.reelo.desktop")
+        }
+    ]
+
     banners: [
         ErrorCard {
             visible: page.configError !== ""
             title: "Couldn't read reelo's settings"
             detail: page.configError
+            Layout.fillWidth: true
         }
     ]
 
@@ -113,6 +121,7 @@ SettingsPage {
             help: "Which app opens a video or song when you open it from Files or a download."
 
             SettingRow {
+                iconName: "emblem-default-symbolic"
                 settingId: "default"
                 label: page.defaults && page.defaults.ok ? page.defaults.summary : "Checking…"
                 highlight: page.highlight
@@ -121,10 +130,6 @@ SettingsPage {
                     visible: !!page.defaults && page.defaults.ok && !page.defaults.isDefault
                     enabled: page.workingKey === ""
                     onClicked: page.makeDefault()
-                }
-                QQC2.Button {
-                    text: "Open reelo"
-                    onClicked: page.ctx.openApp("io.github.asafelobotomy.reelo.desktop")
                 }
             }
             UqLabel {
@@ -141,6 +146,7 @@ SettingsPage {
             iconName: "media-playback-start"
 
             SwitchRow {
+                iconName: "media-seek-forward"
                 settingId: "resume"
                 label: "Resume where you stopped"
                 highlight: page.highlight
@@ -149,6 +155,7 @@ SettingsPage {
                 onChosen: v => page.setKey("resume", Logic.boolArg(v))
             }
             SwitchRow {
+                iconName: "media-skip-forward"
                 settingId: "autoplay_next"
                 label: "Play the next file in the folder"
                 highlight: page.highlight
@@ -157,6 +164,7 @@ SettingsPage {
                 onChosen: v => page.setKey("autoplay_next", Logic.boolArg(v))
             }
             SwitchRow {
+                iconName: "video-display"
                 settingId: "keep_awake"
                 label: "Keep the screen on during videos"
                 highlight: page.highlight
@@ -165,6 +173,7 @@ SettingsPage {
                 onChosen: v => page.setKey("keep_awake", Logic.boolArg(v))
             }
             SwitchRow {
+                iconName: "cpu"
                 settingId: "hwdec"
                 label: "Decode on the graphics card"
                 highlight: page.highlight
@@ -180,6 +189,7 @@ SettingsPage {
             iconName: "media-view-subtitles-symbolic"
 
             SwitchRow {
+                iconName: "media-view-subtitles-symbolic"
                 settingId: "subtitles"
                 label: "Show subtitles when a file has them"
                 highlight: page.highlight
@@ -188,6 +198,7 @@ SettingsPage {
                 onChosen: v => page.setKey("subtitles", v ? "auto" : "off")
             }
             SettingRow {
+                iconName: "preferences-desktop-locale"
                 settingId: "sub_lang"
                 label: "Subtitle languages"
                 highlight: page.highlight
@@ -207,6 +218,7 @@ SettingsPage {
                 }
             }
             SettingRow {
+                iconName: "audio-volume-high"
                 settingId: "audio_lang"
                 label: "Audio languages"
                 highlight: page.highlight
@@ -240,6 +252,7 @@ SettingsPage {
             help: "reelo's start screen lists the newest videos and music in this folder. AV Morning Star and hauler save to ~/Downloads."
 
             SettingRow {
+                iconName: "folder"
                 settingId: "library"
                 label: "Folder"
                 highlight: page.highlight
