@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 — 2026-12-11
+
+- Menus and buttons come from uQ's shared controls (uq-qml 1.0.0), so they look and behave as in the other uQ apps.
+- Settings and Make default use uQ's shared code (uq-qtapp 1.0.0) to read and write the settings file and `mimeapps.list`; the keys and file types are unchanged.
+
 ## 0.2.0 — 2026-12-05
 
 - **An AppImage for any distribution.** Each release also gets `reelo-x86_64.AppImage`: reelo built on Arch with every library it loads (Qt, libmpv, the C library and loader) inside, so the one file runs on old and new distributions alike. CI builds it on every pull request, then launches it on Ubuntu and checks that it opens a window and follows a uQ theme change. Video pages need `yt-dlp` on the system.

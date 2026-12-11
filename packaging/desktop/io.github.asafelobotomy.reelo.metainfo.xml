@@ -17,6 +17,9 @@
   </developer>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.2.1" date="2026-12-11">
+      <description><p>Menus and buttons from uQ's shared controls, and uQ's shared code for settings and the default app.</p></description>
+    </release>
     <release version="0.2.0" date="2026-12-05">
       <description><p>Builds for other distributions: a Flatpak and an AppImage attached to each release, both launch-tested in CI and following uQ's theme.</p></description>
     </release>
