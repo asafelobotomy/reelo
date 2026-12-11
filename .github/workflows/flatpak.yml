@@ -19,6 +19,12 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same pull request cancels the run it supersedes. Pushes to main and release
+# runs (called with a tag) are never cancelled.
+concurrency:
+  group: flatpak-${{ github.event.pull_request.number || inputs.tag || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   APP_ID: io.github.asafelobotomy.reelo
   BUNDLE: reelo.flatpak
@@ -26,6 +32,8 @@ env:
 jobs:
   flatpak:
     runs-on: ubuntu-24.04
+    # A cold cache builds libmpv and its helpers from source.
+    timeout-minutes: 90
     permissions:
       contents: write
     steps:
