@@ -19,12 +19,19 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same pull request cancels the run it supersedes. Pushes to main and release
+# runs (called with a tag) are never cancelled.
+concurrency:
+  group: appimage-${{ github.event.pull_request.number || inputs.tag || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   APPIMAGE: reelo-x86_64.AppImage
 
 jobs:
   build:
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     container: archlinux:latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -41,6 +48,7 @@ jobs:
   test:
     needs: build
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
