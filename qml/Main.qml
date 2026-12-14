@@ -105,6 +105,7 @@ ApplicationWindow {
     }
 
     // ---- pointer: hide the cursor and controls after a moment of stillness while playing
+// uq-nav: Space or K pauses, F or F11 goes full screen, Up/Down change the volume (Shortcuts below)
     MouseArea {
         id: surface
         anchors.fill: parent
