@@ -75,3 +75,12 @@ test("failure and library summary", () => {
                "2 videos and 1 song in ~/Downloads.");
   assert.equal(L.librarySummary({ code: 0, output: { items: [] } }, "~/Downloads"), "Nothing to play in ~/Downloads yet.");
 });
+
+test("changed names the default of each row that isn't at it", () => {
+  const settings = [
+    { key: "hwdec", value: "off", default: "auto" },
+    { key: "other", value: true, default: true },
+  ];
+  assert.deepEqual({ ...L.changed(settings) }, { hwdec: "On" });
+  assert.deepEqual({ ...L.changed([]) }, {});
+});
