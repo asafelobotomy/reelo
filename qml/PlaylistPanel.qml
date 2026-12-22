@@ -43,7 +43,7 @@ Rectangle {
             model: App.playlist
             spacing: 2
             currentIndex: App.playlist.currentIndex
-            ScrollBar.vertical: ScrollBar {}
+            ScrollBar.vertical: UqScrollBar {}
             Component.onCompleted: positionViewAtIndex(currentIndex, ListView.Center)
 
             delegate: ItemDelegate {
@@ -52,7 +52,7 @@ Rectangle {
                 required property string title
                 required property string kind
                 required property bool isCurrent
-                width: ListView.view.width
+                width: ListView.view.width - ListView.view.ScrollBar.vertical.room
                 height: 40
                 hoverEnabled: true
                 onClicked: App.playAt(index)

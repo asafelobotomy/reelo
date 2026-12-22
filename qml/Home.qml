@@ -103,12 +103,12 @@ Rectangle {
                 clip: true
                 model: App.library
                 spacing: 2
-                ScrollBar.vertical: ScrollBar {}
+                ScrollBar.vertical: UqScrollBar {}
 
                 delegate: ItemDelegate {
                     id: row
                     required property var modelData
-                    width: ListView.view.width
+                    width: ListView.view.width - ListView.view.ScrollBar.vertical.room
                     height: 52
                     hoverEnabled: true
                     onClicked: App.open([modelData.path])
