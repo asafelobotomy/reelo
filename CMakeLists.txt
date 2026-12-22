@@ -50,6 +50,7 @@ qt_add_qml_module(reelo
         qml/Main.qml
         qml/Theme.qml
         qml/UqMenuItem.qml
+        qml/UqScrollBar.qml
         qml/UqPick.qml
         qml/UqThemeBase.qml
         qml/Home.qml
