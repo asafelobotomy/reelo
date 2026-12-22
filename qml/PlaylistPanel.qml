@@ -21,6 +21,7 @@ Rectangle {
             Layout.fillWidth: true
             Label {
                 Layout.fillWidth: true
+                textFormat: Text.PlainText
                 text: qsTr("Queue") + "  ·  " + App.playlist.count
                 color: Theme.text
                 font.family: Theme.fontUi
@@ -67,6 +68,7 @@ Rectangle {
                 contentItem: RowLayout {
                     spacing: 8
                     Label {
+                        textFormat: Text.PlainText
                         text: row.index + 1
                         color: pick.inkMuted
                         font.family: Theme.fontUi
@@ -77,6 +79,7 @@ Rectangle {
                     }
                     Label {
                         Layout.fillWidth: true
+                        textFormat: Text.PlainText
                         text: row.title
                         elide: Text.ElideMiddle
                         color: pick.ink

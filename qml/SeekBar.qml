@@ -73,6 +73,7 @@ Item {
         Label {
             id: hoverLabel
             anchors.centerIn: parent
+            textFormat: Text.PlainText
             text: Logic.formatTime(bar.at(drag.mouseX))
             color: Theme.onVideo
             font.family: Theme.fontUi
