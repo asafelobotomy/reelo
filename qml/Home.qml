@@ -73,6 +73,7 @@ Rectangle {
             Layout.fillWidth: true
             Layout.topMargin: 6
             Label {
+                textFormat: Text.PlainText
                 text: qsTr("Newest in %1").arg(App.libraryFolder)
                 color: Theme.text
                 font.family: Theme.fontUi
@@ -138,6 +139,7 @@ Rectangle {
                             spacing: 1
                             Label {
                                 Layout.fillWidth: true
+                                textFormat: Text.PlainText
                                 text: row.modelData.name
                                 elide: Text.ElideRight
                                 color: Theme.text
@@ -146,6 +148,7 @@ Rectangle {
                             }
                             Label {
                                 Layout.fillWidth: true
+                                textFormat: Text.PlainText
                                 text: [row.modelData.folder, Logic.formatSize(row.modelData.size),
                                        Logic.ago(row.modelData.modified, home.now)].filter(s => s).join("  ·  ")
                                 elide: Text.ElideRight

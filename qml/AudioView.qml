@@ -36,6 +36,7 @@ Rectangle {
         Label {
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
+            textFormat: Text.PlainText
             text: view.title
             color: Theme.text
             elide: Text.ElideRight
@@ -47,6 +48,7 @@ Rectangle {
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
             visible: text.length > 0
+            textFormat: Text.PlainText
             text: [view.artist, view.album].filter(s => s && s.length).join("  ·  ")
             color: Theme.textMuted
             elide: Text.ElideRight

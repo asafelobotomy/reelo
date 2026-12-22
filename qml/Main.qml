@@ -146,6 +146,7 @@ ApplicationWindow {
             anchors.bottomMargin: 14
             Label {
                 Layout.fillWidth: true
+                textFormat: Text.PlainText
                 text: player.mediaTitle
                 elide: Text.ElideRight
                 color: Theme.onVideo

@@ -126,6 +126,7 @@ Item {
                 font.family: Theme.fontUi
                 font.pointSize: Theme.smallSize
                 font.features: { "tnum": 1 }
+                textFormat: Text.PlainText
                 text: Logic.formatTime(controls.player.position) + "  /  "
                       + Logic.formatTime(controls.player.duration)
             }
@@ -137,6 +138,7 @@ Item {
                 color: Theme.onVideo
                 font.family: Theme.fontUi
                 font.pointSize: Theme.smallSize
+                textFormat: Text.PlainText
                 text: Logic.speedLabel(controls.player.speed)
                 Layout.rightMargin: 6
             }
