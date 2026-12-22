@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Changed settings stand out.** On the app's page in uQ Settings, a setting that isn't at its default is tinted, and a button beside it says what the default is and puts it back.
+
 ## 0.2.2 — 2026-12-11
 
 - **Settings page looks like uQ's own.** An icon on every setting row in its uQ Settings page, as uQ's own rows have.

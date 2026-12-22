@@ -1,4 +1,5 @@
 .pragma library
+.import "uq-page.js" as UqPage
 // Pure helpers for reelo's uQ Settings page: no Qt calls, so tests/uq/logic.test.mjs runs them
 // with Node.
 
@@ -93,4 +94,13 @@ function librarySummary(result, folder) {
     if (a)
         parts.push(a + (a === 1 ? " song" : " songs"));
     return parts.join(" and ") + " in " + folder + (items.length >= 60 ? " (newest 60)" : "") + ".";
+}
+
+// The choices as the page names them.
+var WORDS = { hwdec: [["auto", "off"], ["On", "Off"]], subtitles: [["auto", "off"], ["On", "Off"]] };
+
+/// The rows of the page that aren't at their default, {key: the default in words}, from the
+/// settings `config show` lists: Settings marks them.
+function changed(settings) {
+    return UqPage.changedFrom(settings, WORDS);
 }
