@@ -109,6 +109,13 @@ Rectangle {
                 delegate: ItemDelegate {
                     id: row
                     required property var modelData
+                    required property int index
+                    focusPolicy: Qt.TabFocus
+                    Keys.onReturnPressed: click()
+                    Keys.onEnterPressed: click()
+                    // Before the window's own Space (pause) and Enter.
+                    Keys.onShortcutOverride: ev => ev.accepted = ev.key === Qt.Key_Space
+                    onActiveFocusChanged: if (activeFocus) ListView.view.positionViewAtIndex(index, ListView.Contain)
                     width: ListView.view.width - ListView.view.ScrollBar.vertical.room
                     height: 52
                     hoverEnabled: true

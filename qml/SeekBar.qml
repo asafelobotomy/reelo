@@ -18,8 +18,19 @@ Item {
 
     implicitHeight: 24
     enabled: seekable && duration > 0
+    // Tab reaches it; Left and Right then seek, as they do everywhere in the window.
+    activeFocusOnTab: true
+    readonly property bool lifted: drag.containsMouse || drag.pressed || activeFocus
+    // What a screen reader says of a slider: read from properties with these names.
+    readonly property real value: Math.round(position)
+    readonly property real minimumValue: 0
+    readonly property real maximumValue: Math.round(duration)
+    readonly property real stepSize: 5
     Accessible.role: Accessible.Slider
     Accessible.name: qsTr("Position")
+    Accessible.focusable: true
+    Accessible.onIncreaseAction: bar.seek(Math.min(duration, position + stepSize))
+    Accessible.onDecreaseAction: bar.seek(Math.max(0, position - stepSize))
 
     function at(x) {
         return Math.max(0, Math.min(1, x / track.width)) * duration;
@@ -29,7 +40,7 @@ Item {
         id: track
         anchors.verticalCenter: parent.verticalCenter
         width: parent.width
-        height: drag.containsMouse || drag.pressed ? 6 : 4
+        height: bar.lifted ? 6 : 4
         radius: height / 2
         color: Qt.alpha(bar.tint, 0.25)
         Behavior on height { NumberAnimation { duration: Theme.motionFast; easing.type: Theme.easing } }
@@ -53,11 +64,12 @@ Item {
         height: 14
         radius: 7
         color: Theme.accent
-        border.color: Qt.alpha("#000000", 0.25)
+        border.color: bar.activeFocus ? bar.tint : Qt.alpha("#000000", 0.25)
+        border.width: bar.activeFocus ? 2 : 1
         anchors.verticalCenter: parent.verticalCenter
         x: (bar.duration > 0 ? track.width * Math.min(1, bar.shown / bar.duration) : 0) - width / 2
         visible: bar.enabled
-        scale: drag.containsMouse || drag.pressed ? 1 : 0
+        scale: bar.lifted ? 1 : 0
         Behavior on scale { NumberAnimation { duration: Theme.motionFast; easing.type: Theme.easing } }
     }
 

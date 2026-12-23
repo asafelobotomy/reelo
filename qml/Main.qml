@@ -18,10 +18,14 @@ ApplicationWindow {
 
     readonly property bool playing: App.playlist.count > 0
     property bool playlistOpen: false
-    // Controls show while the pointer moves, while paused, and while a menu is open.
+    // Controls show while the pointer moves, while paused, while a menu is open and while the
+    // keyboard is on one of them.
     property bool pointerActive: true
     readonly property bool controlsShown: !playing || pointerActive || player.paused || player.eof
-                                          || controlsHover.hovered
+                                          || controlsHover.hovered || onControls
+    readonly property bool onControls: playing && Logic.isInside(activeFocusItem, [titleBar, controls, playlistPanel])
+    // Put the keyboard back on the picture, so the controls can hide again.
+    function leaveControls() { surface.forceActiveFocus(); }
 
     palette.window: Theme.surface
     palette.windowText: Theme.text
@@ -129,6 +133,7 @@ ApplicationWindow {
 
     // ---- top: title and close
     Rectangle {
+        id: titleBar
         anchors.left: parent.left
         anchors.right: parent.right
         height: 64
@@ -182,6 +187,7 @@ ApplicationWindow {
         playlistOpen: win.playlistOpen
         onTogglePlaylist: win.playlistOpen = !win.playlistOpen
         onToggleFullscreen: App.fullscreen = !App.fullscreen
+        onVolumeStep: by => win.nudgeVolume(by)
         HoverHandler { id: controlsHover }
     }
 
@@ -194,7 +200,7 @@ ApplicationWindow {
         anchors.margins: 12
         anchors.topMargin: 60
         width: Math.min(340, win.width * 0.4)
-        onCloseRequested: win.playlistOpen = false
+        onCloseRequested: { win.playlistOpen = false; win.leaveControls(); }
     }
 
     Osd {
@@ -258,7 +264,12 @@ ApplicationWindow {
         onActivated: { player.muted = !player.muted; win.osd(player.muted ? qsTr("Muted") : qsTr("Sound on")); }
     }
     Shortcut { sequences: ["F", "F11"]; onActivated: App.fullscreen = !App.fullscreen }
-    Shortcut { sequence: "Escape"; enabled: App.fullscreen; onActivated: App.fullscreen = false }
+    // Esc first takes the keyboard off the controls, then leaves full screen.
+    Shortcut {
+        sequence: "Escape"
+        enabled: App.fullscreen || win.onControls
+        onActivated: win.onControls ? win.leaveControls() : App.fullscreen = false
+    }
     Shortcut { sequences: ["N", "Media Next"]; enabled: win.playing; onActivated: App.next() }
     Shortcut { sequences: ["P", "Media Previous"]; enabled: win.playing; onActivated: App.previous() }
     Shortcut { sequence: "V"; enabled: win.playing; onActivated: win.cycleTrack("sub") }

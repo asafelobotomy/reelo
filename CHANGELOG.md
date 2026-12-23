@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 — 2026-12-23
+
+- **Every button can be reached with the keyboard.** Tab goes through the buttons, the timeline, the volume and the queue, and a ring shows where you are. Enter or Space presses a button, Left and Right move the timeline or the volume, and Delete takes a video out of the queue. The controls stay in sight while you are on them; Escape puts the keyboard back on the video.
+
 ## 0.2.6 — 2026-12-22
 
 - **Text from outside, such as a file name or a track title, is shown as plain text.** Before, text written like a web page could make the app load a picture from the internet.

@@ -103,3 +103,11 @@ function dropped(urls) {
     }
     return out;
 }
+
+/// Whether `item` is one of `roots` or sits somewhere inside one.
+function isInside(item, roots) {
+    for (let i = item; i; i = i.parent)
+        if (roots.indexOf(i) >= 0)
+            return true;
+    return false;
+}
