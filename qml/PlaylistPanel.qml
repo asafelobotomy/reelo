@@ -56,6 +56,13 @@ Rectangle {
                 width: ListView.view.width - ListView.view.ScrollBar.vertical.room
                 height: 40
                 hoverEnabled: true
+                focusPolicy: Qt.TabFocus
+                Keys.onReturnPressed: click()
+                Keys.onEnterPressed: click()
+                // Before the window's own Space (pause) and Enter.
+                Keys.onShortcutOverride: ev => ev.accepted = ev.key === Qt.Key_Space
+                onActiveFocusChanged: if (activeFocus) ListView.view.positionViewAtIndex(index, ListView.Contain)
+                Keys.onDeletePressed: App.playlist.remove(index)
                 onClicked: App.playAt(index)
                 Accessible.name: title
 
@@ -91,7 +98,9 @@ Rectangle {
                         iconName: "close"
                         tip: qsTr("Take out of the queue")
                         size: 26
-                        visible: row.hovered
+                        tint: pick.ink
+                        ring: row.isCurrent ? pick.ink : Theme.accent
+                        visible: row.hovered || row.activeFocus || activeFocus
                         onClicked: App.playlist.remove(row.index)
                     }
                 }

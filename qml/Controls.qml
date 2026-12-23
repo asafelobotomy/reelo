@@ -11,6 +11,7 @@ Item {
     property bool playlistOpen: false
     signal togglePlaylist()
     signal toggleFullscreen()
+    signal volumeStep(int by)
 
     implicitHeight: column.implicitHeight + 24
 
@@ -86,7 +87,11 @@ Item {
                 to: 130
                 stepSize: 1
                 value: controls.player.volume
-                focusPolicy: Qt.NoFocus
+                focusPolicy: Qt.TabFocus
+                // Left and Right change the volume here instead of seeking.
+                Keys.onShortcutOverride: ev => ev.accepted = ev.key === Qt.Key_Left || ev.key === Qt.Key_Right
+                Keys.onLeftPressed: controls.volumeStep(-5)
+                Keys.onRightPressed: controls.volumeStep(5)
                 onMoved: {
                     controls.player.volume = value;
                     if (controls.player.muted)
@@ -114,9 +119,11 @@ Item {
                     height: 12
                     radius: 6
                     color: Theme.onVideo
-                    scale: volume.hovered || volume.pressed ? 1.15 : 1
+                    border.color: Theme.accent
+                    border.width: volume.visualFocus ? 3 : 0
+                    scale: volume.hovered || volume.pressed || volume.visualFocus ? 1.15 : 1
                 }
-                ToolTip.visible: hovered || pressed
+                ToolTip.visible: hovered || pressed || visualFocus
                 ToolTip.text: Math.round(value) + "%"
             }
 

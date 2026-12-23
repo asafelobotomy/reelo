@@ -17,6 +17,9 @@
   </developer>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.3.0" date="2026-12-23">
+      <description><p>Every button can be reached with the keyboard.</p></description>
+    </release>
     <release version="0.2.6" date="2026-12-22">
       <description><p>Text from outside, such as a file name or a track title, is shown as plain text. Before, text written like a web page could make the app load a picture from the internet.</p></description>
     </release>

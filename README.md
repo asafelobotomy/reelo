@@ -34,6 +34,7 @@ next file in the folder.
 | Key | Does |
 |---|---|
 | Space, K, right-click | play / pause |
+| Tab, Shift+Tab, Enter | go through the buttons, press one (Esc puts the keyboard back on the video) |
 | ← → / J L / Shift+← → | back / forward 5 s, 10 s, 1 min |
 | ↑ ↓, wheel | volume |
 | M | mute |

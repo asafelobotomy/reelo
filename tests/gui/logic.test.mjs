@@ -67,3 +67,12 @@ test("windowTitle and dropped", () => {
   assert.deepEqual(L.dropped(["file:///home/a/My%20Film.mkv", "https://x.org/v"]),
                    ["/home/a/My Film.mkv", "https://x.org/v"]);
 });
+
+test("isInside", () => {
+  const bar = { parent: { parent: null } };
+  const button = { parent: { parent: bar } };
+  assert.equal(L.isInside(button, [{}, bar]), true);
+  assert.equal(L.isInside(bar, [bar]), true);
+  assert.equal(L.isInside(bar, [button]), false);
+  assert.equal(L.isInside(null, [bar]), false);
+});
