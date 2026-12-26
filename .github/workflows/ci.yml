@@ -51,6 +51,8 @@ jobs:
       - run: scripts/check-uq-nav.sh
       - name: The window plays a file and answers over MPRIS
         run: sh tests/gui/smoke.sh build shots
+      - name: Playlist files in the real app
+        run: sh tests/gui/list.sh build
       # uQ's uq-speed kit: the window opens fast, rests while idle, and quits.
       - name: Opens fast, rests, quits
         run: python3 scripts/check-uq-speed.py -- build/reelo

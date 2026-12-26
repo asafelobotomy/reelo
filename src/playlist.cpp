@@ -1,4 +1,6 @@
 #include "playlist.h"
+
+#include "listfile.h"
 #include "media.h"
 
 #include <QDir>
@@ -89,8 +91,21 @@ QStringList Playlist::accept(const QStringList &inputs) const
     QStringList out;
     for (const QString &in : inputs) {
         const QString n = normalise(in);
-        if (!n.isEmpty())
+        if (n.isEmpty())
+            continue;
+        // A playlist file stands for what it names. One list inside another is not opened
+        // (two lists naming each other would never end); a streaming manifest plays as it is.
+        bool isList = false;
+        const QStringList named = !isStream(n) && isListFile(n) ? readListFile(n, &isList) : QStringList();
+        if (!isList) {
             out.append(n);
+            continue;
+        }
+        for (const QString &entry : named) {
+            const QString e = normalise(entry);
+            if (!e.isEmpty() && (isStream(e) || !isListFile(e)))
+                out.append(e);
+        }
     }
     return out;
 }
@@ -101,7 +116,9 @@ bool Playlist::open(const QStringList &inputs, bool withFolder)
     if (items.isEmpty())
         return false;
     int start = 0;
-    if (withFolder && items.size() == 1 && !isStream(items.first()) && isMedia(items.first())) {
+    // One file brings its folder along; one playlist with a single item does not.
+    const bool oneFile = inputs.size() == 1 && items.size() == 1 && normalise(inputs.first()) == items.first();
+    if (withFolder && oneFile && !isStream(items.first()) && isMedia(items.first())) {
         const QString chosen = items.first();
         items = siblings(chosen);
         start = std::max<int>(0, items.indexOf(chosen));

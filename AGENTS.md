@@ -15,7 +15,7 @@ renderer exists (`MpvObject::markReady`), or mpv starts them without video. Neve
 mpv config. Every text the uQ page shows goes through `UqLabel`. Keep files under ~400 lines.
 
 Verify: `cmake --build build && ctest --test-dir build && node --test 'tests/**/*.test.mjs' &&
-qmltestrunner -import tests/uq/stub -input tests/uq/tst_page.qml && sh tests/gui/smoke.sh build`.
+qmltestrunner -import tests/uq/stub -input tests/uq/tst_page.qml && sh tests/gui/smoke.sh build && sh tests/gui/list.sh build`.
 
 Release: bump `VERSION` (and the metainfo release) in a PR; merging it tags vX.Y.Z and runs
 release.yml, whose `aur` artifact holds the AUR files. The AUR push is manual.
