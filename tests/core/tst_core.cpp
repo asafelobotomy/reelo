@@ -2,6 +2,7 @@
 #include "config.h"
 #include "defaultapp.h"
 #include "library.h"
+#include "listfile.h"
 #include "media.h"
 #include "playlist.h"
 #include "theme.h"
@@ -105,6 +106,63 @@ private slots:
         QVERIFY(!p.open({dir.filePath("missing.mkv"), dir.path()}));
         QVERIFY(p.open({dir.filePath("b 2.mkv")}, false));
         QCOMPARE(p.count(), 1);
+    }
+
+    void playlistFiles()
+    {
+        QTemporaryDir dir;
+        QVERIFY(QDir(dir.path()).mkpath("album/cd 2"));
+        for (const char *n : {"album/01 one.mp3", "album/02 two.mp3", "album/cd 2/03 three.flac", "album/other.mp3", "film.mkv"})
+            touch(dir.filePath(n));
+        const auto write = [&](const char *name, const QByteArray &text) {
+            QFile f(dir.filePath(name));
+            QVERIFY(f.open(QIODevice::WriteOnly));
+            f.write(text);
+        };
+        // An .m3u: comments, a relative path, a Windows-style one, an absolute one, a stream,
+        // a missing file and another list, which is not opened.
+        write("album/mix.m3u", "\xEF\xBB\xBF#EXTM3U\r\n#EXTINF:123,One\r\n01 one.mp3\r\n\r\ncd 2\\03 three.flac\r\n"
+              + dir.filePath("film.mkv").toUtf8() + "\nhttps://example.org/radio\ngone.mp3\nmix.m3u\nfile:///nope.mp3\n");
+        QCOMPARE(parseList("#EXTM3U\na.mp3\n\n# note\n b.mp3 \n", false), QStringList({"a.mp3", "b.mp3"}));
+        Playlist p;
+        QVERIFY(p.open({dir.filePath("album/mix.m3u")}));
+        QCOMPARE(p.items(), QStringList({dir.filePath("album/01 one.mp3"), dir.filePath("album/cd 2/03 three.flac"),
+                                         dir.filePath("film.mkv"), "https://example.org/radio"}));
+        QCOMPARE(p.currentIndex(), 0);
+        QVERIFY(p.next());
+        QCOMPARE(p.current(), dir.filePath("album/cd 2/03 three.flac"));
+
+        // A .pls: only its FileN lines, in the order written.
+        write("album/two.pls", "[playlist]\nNumberOfEntries=2\nFile1=02 two.mp3\nTitle1=Two\nLength1=-1\nfile2=01 one.mp3\nFileX=no.mp3\nVersion=2\n");
+        QVERIFY(p.open({dir.filePath("album/two.pls")}));
+        QCOMPARE(p.items(), QStringList({dir.filePath("album/02 two.mp3"), dir.filePath("album/01 one.mp3")}));
+
+        // A list of one item plays that item, not its whole folder.
+        write("album/single.m3u", "02 two.mp3\n");
+        QVERIFY(p.open({dir.filePath("album/single.m3u")}));
+        QCOMPARE(p.items(), QStringList({dir.filePath("album/02 two.mp3")}));
+        // Added to a queue, a list adds its items.
+        p.append({dir.filePath("album/two.pls")});
+        QCOMPARE(p.count(), 3);
+
+        // A list naming nothing playable opens nothing and leaves the queue alone.
+        write("album/empty.m3u", "#EXTM3U\ngone.mp3\n");
+        QVERIFY(!p.open({dir.filePath("album/empty.m3u")}));
+        QCOMPARE(p.count(), 3);
+
+        // A streaming manifest is one video: the player reads it.
+        write("live.m3u8", "#EXTM3U\n#EXT-X-TARGETDURATION:6\n#EXTINF:6,\nseg0.ts\n");
+        bool ok = true;
+        QVERIFY(readListFile(dir.filePath("live.m3u8"), &ok).isEmpty());
+        QVERIFY(!ok);
+        QVERIFY(p.open({dir.filePath("live.m3u8")}));
+        QCOMPARE(p.items(), QStringList({dir.filePath("live.m3u8")}));
+
+        // An old list in an 8-bit code page still finds its file.
+        touch(dir.filePath("album/caf\u00e9.mp3"));
+        write("album/old.m3u", "caf\xE9.mp3\n");
+        QVERIFY(p.open({dir.filePath("album/old.m3u")}));
+        QCOMPARE(p.items(), QStringList({dir.filePath(QStringLiteral("album/caf\u00e9.mp3"))}));
     }
 
     void playlistUrls()

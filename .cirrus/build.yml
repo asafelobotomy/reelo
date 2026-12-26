@@ -31,6 +31,7 @@ steps:
       - scripts/check-loc.sh
       - scripts/check-uq-nav.sh
       - sh tests/gui/smoke.sh build shots
+      - sh tests/gui/list.sh build
       - python3 scripts/check-uq-speed.py -- build/reelo
   # uQ Settings page (uQ's shared app-page-check workflow, written out)
   - name: uq-page

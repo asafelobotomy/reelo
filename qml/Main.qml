@@ -237,7 +237,7 @@ ApplicationWindow {
         id: fileDialog
         title: qsTr("Open videos or music")
         fileMode: FileDialog.OpenFiles
-        nameFilters: [qsTr("Videos and music (*.mkv *.mp4 *.webm *.avi *.mov *.m4v *.ts *.mp3 *.flac *.ogg *.opus *.m4a *.wav)"),
+        nameFilters: [qsTr("Videos, music and playlists (*.mkv *.mp4 *.webm *.avi *.mov *.m4v *.ts *.mp3 *.flac *.ogg *.opus *.m4a *.wav *.m3u *.m3u8 *.pls)"),
                       qsTr("All files (*)")]
         onAccepted: {
             if (!App.open(Logic.dropped(selectedFiles)))

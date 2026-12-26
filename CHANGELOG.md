@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0 — 2026-12-26
+
+- **Playlist files open as their items.** An .m3u, .m3u8 or .pls file now fills the queue with what it names, so every item shows in the queue and Next, Previous and playing on to the next one work. Before, the whole list was one item. Paths in the list are found from the list's own folder, lists written on Windows or in an old encoding are read too, and items that are missing are left out. A live-stream manifest (.m3u8 from a streaming site) still plays as one video. The Open window offers playlists as well.
+
 ## 0.4.0 — 2026-12-26
 
 - **On uQ the screen stays on while a video plays.** reelo asked a service that nothing on uQ runs, so the screen could dim and lock in the middle of a film unless "media blocks the lock" was set. It now asks the desktop portal first, which uQ answers by holding off dimming, the lock, screens off and suspend until the video pauses or ends. Other desktops are asked the old way when they have no portal.
