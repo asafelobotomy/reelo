@@ -5,6 +5,7 @@
 | `src/config, media, playlist, library, theme, defaultapp, cli` | `reelo_core`: no window, no mpv. The CLI and `tests/core` use only this |
 | `src/mpvobject` | libmpv in a QQuickFramebufferObject (OpenGL render API) and the observed properties |
 | `src/app` | the `App` QML singleton: queue → mpv, settings → mpv options, resume, keep-awake |
+| `src/inhibit` | keep-awake: the portal's Inhibit (idle) first, org.freedesktop.ScreenSaver where no portal answers; `tests/core/tst_inhibit` has stand-ins for both |
 | `src/mpris` | MPRIS 2 on the session bus |
 | `qml/` | the window; pure helpers in `qml/logic.js` (Node-tested) |
 | `uq/pages/reelo` | the uQ Settings page (uq_api 2); every command is a `reelo` subcommand |

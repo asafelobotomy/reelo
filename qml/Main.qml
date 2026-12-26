@@ -217,6 +217,7 @@ ApplicationWindow {
         visible: !win.playing
         onOpenFiles: fileDialog.open()
         onOpenUrl: urlDialog.open()
+        onShowKeys: keysHelp.open()
     }
 
     DropArea {
@@ -248,6 +249,7 @@ ApplicationWindow {
         id: urlDialog
         onAccepted: url => App.open([url])
     }
+    KeysHelp { id: keysHelp }
 
     // ---- keys
     Shortcut { sequences: ["Space", "K"]; onActivated: win.togglePause() }
@@ -284,6 +286,12 @@ ApplicationWindow {
     Shortcut { sequence: "Ctrl+L"; onActivated: urlDialog.open() }
     Shortcut { sequence: "Ctrl+W"; enabled: win.playing; onActivated: { App.fullscreen = false; App.close(); } }
     Shortcut { sequence: "Ctrl+Q"; onActivated: Qt.quit() }
+    Shortcut { sequence: "F1"; onActivated: keysHelp.open() }
+    // reelo's settings are a page of uQ Settings.
+    Shortcut {
+        sequence: "Ctrl+,"
+        onActivated: if (!App.openSettings()) win.osd(qsTr("Settings are in uQ Settings. Without uQ: reelo config, in a terminal"))
+    }
     Shortcut { sequence: "Media Play"; onActivated: win.togglePause() }
     Shortcut { sequence: "Media Pause"; onActivated: player.paused = true }
 }

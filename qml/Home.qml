@@ -10,6 +10,7 @@ Rectangle {
     id: home
     signal openFiles()
     signal openUrl()
+    signal showKeys()
     color: Theme.bg
 
     property real now: Date.now()
@@ -62,10 +63,18 @@ Rectangle {
             }
             Label {
                 Layout.leftMargin: 6
+                Layout.fillWidth: true
                 text: qsTr("or drop files here")
                 color: Theme.textMuted
                 font.family: Theme.fontUi
                 font.pointSize: Theme.smallSize
+            }
+            PillButton {
+                text: qsTr("Keyboard shortcuts")
+                onClicked: home.showKeys()
+                ToolTip.visible: hovered
+                ToolTip.delay: 500
+                ToolTip.text: qsTr("F1")
             }
         }
 

@@ -65,6 +65,8 @@ public:
     Q_INVOKABLE void close();
     Q_INVOKABLE void refreshLibrary();
     Q_INVOKABLE void makeDefault();
+    /// Opens reelo's page in uQ Settings (`uqctl settings reelo`). False where uQ isn't.
+    Q_INVOKABLE bool openSettings();
     Q_INVOKABLE void raise();
     Q_INVOKABLE void quit();
 

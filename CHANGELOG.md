@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 — 2026-12-26
+
+- **On uQ the screen stays on while a video plays.** reelo asked a service that nothing on uQ runs, so the screen could dim and lock in the middle of a film unless "media blocks the lock" was set. It now asks the desktop portal first, which uQ answers by holding off dimming, the lock, screens off and suspend until the video pauses or ends. Other desktops are asked the old way when they have no portal.
+- **A list of keyboard shortcuts.** F1, or Keyboard shortcuts on the start page.
+- **Ctrl+comma opens the settings**, reelo's page in uQ Settings.
+
 ## 0.3.0 — 2026-12-23
 
 - **Every button can be reached with the keyboard.** Tab goes through the buttons, the timeline, the volume and the queue, and a ring shows where you are. Enter or Space presses a button, Left and Right move the timeline or the volume, and Delete takes a video out of the queue. The controls stay in sight while you are on them; Escape puts the keyboard back on the video.
