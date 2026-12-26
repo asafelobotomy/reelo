@@ -26,7 +26,7 @@ jobs:
   bin:
     permissions:
       contents: write
-    uses: asafelobotomy/uq/.github/workflows/aur-bin.yml@885713db4edf4a7c41275a82e8bc3dc4bf18322c # main after uq#282
+    uses: asafelobotomy/uq/.github/workflows/aur-bin.yml@beadf6f617de201908153bcd7c5a5def4e4d73ce # main after uq#282
     with:
       package: reelo
       tag: ${{ inputs.tag }}
