@@ -57,6 +57,7 @@ qt_add_qml_module(reelo
         qml/Controls.qml
         qml/SeekBar.qml
         qml/IconButton.qml
+        qml/KeysHelp.qml
         qml/PlaylistPanel.qml
         qml/TrackMenu.qml
         qml/AudioView.qml
@@ -93,4 +94,15 @@ if(REELO_TESTS)
     add_executable(tst_core tests/core/tst_core.cpp)
     target_link_libraries(tst_core PRIVATE reelo_core Qt6::Test)
     add_test(NAME core COMMAND tst_core)
+    # Keep-awake against a stand-in portal and ScreenSaver, on a bus of its own.
+    find_package(Qt6 REQUIRED COMPONENTS DBus)
+    add_executable(tst_inhibit tests/core/tst_inhibit.cpp src/inhibit.cpp src/inhibit.h)
+    target_include_directories(tst_inhibit PRIVATE src)
+    target_link_libraries(tst_inhibit PRIVATE Qt6::Core Qt6::DBus Qt6::Test)
+    find_program(DBUS_RUN_SESSION dbus-run-session)
+    if(DBUS_RUN_SESSION)
+        add_test(NAME inhibit COMMAND ${DBUS_RUN_SESSION} -- $<TARGET_FILE:tst_inhibit>)
+    else()
+        add_test(NAME inhibit COMMAND tst_inhibit)
+    endif()
 endif()

@@ -1,6 +1,7 @@
 #!/bin/sh
 # Starts reelo under Xvfb on a private session bus, plays a generated test video, and checks
-# what uQ's media widget would see over MPRIS: status, metadata, pause, seek, next, quit. Exits non-zero on
+# what uQ's media widget would see over MPRIS: status, metadata, pause, seek, next, quit, and that
+# a playing video asks to keep the screen on. Exits non-zero on
 # any QML error or failed check. Needs: xorg-server-xvfb, dbus, playerctl, ffmpeg, imagemagick.
 #
 #   sh tests/gui/smoke.sh BUILD_DIR [SHOTS_DIR]
@@ -8,7 +9,9 @@ set -eu
 build=${1:?usage: smoke.sh BUILD_DIR [SHOTS_DIR]}
 shots=${2:-}
 work=$(mktemp -d)
-trap 'kill $(jobs -p) 2>/dev/null || true; rm -rf "$work"' EXIT
+# Where xdg-desktop-portal is installed, asking it starts the document portal, which mounts
+# itself under the temporary home: let go of that before deleting.
+trap 'kill $(jobs -p) 2>/dev/null || true; fusermount3 -uz "$work/home/.cache/doc" 2>/dev/null || true; rm -rf "$work" 2>/dev/null || true' EXIT
 
 export HOME="$work/home" XDG_CONFIG_HOME="$work/home/.config" XDG_STATE_HOME="$work/home/.local/state"
 export DISPLAY=:97 QT_QPA_PLATFORM=xcb QT_FORCE_STDERR_LOGGING=1 REELO_MPV_OPTIONS=ao=null
@@ -24,6 +27,7 @@ ffmpeg -loglevel error -f lavfi -i "sine=frequency=220:duration=10" -metadata ti
 Xvfb :97 -screen 0 1280x800x24 >/dev/null 2>&1 &
 sleep 1
 eval "$(dbus-launch --sh-syntax)"
+dbus-monitor --session "member='Inhibit'" >"$work/bus" 2>/dev/null &
 "$build/reelo" "$work/media/smoke.mkv" >"$work/log" 2>&1 &
 pid=$!
 
@@ -42,6 +46,8 @@ wait_for 15 "playback starts" sh -c '[ "$(playerctl -p reelo position | cut -d. 
 [ "$(playerctl -p reelo status)" = Playing ] || fail "status is not Playing"
 [ "$(playerctl -p reelo metadata title)" = "Smoke Test" ] || fail "title from the file's tags"
 [ "$(playerctl -p reelo metadata mpris:length)" -gt 19000000 ] || fail "length"
+# A playing video asks the desktop to stay awake: the portal first (uQ answers that one).
+wait_for 5 "asks the portal to keep the screen on" grep -q "interface=org.freedesktop.portal.Inhibit" "$work/bus"
 playerctl -p reelo pause
 wait_for 5 "pause over MPRIS" sh -c '[ "$(playerctl -p reelo status)" = Paused ]'
 playerctl -p reelo position 12

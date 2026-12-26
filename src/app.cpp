@@ -9,6 +9,8 @@
 #include <QCoreApplication>
 #include <QJSEngine>
 #include <QDir>
+#include <QStandardPaths>
+#include <QProcess>
 #include <QFileInfo>
 #include <QQuickWindow>
 #include <QTimer>
@@ -239,6 +241,13 @@ void App::updateInhibit()
     const bool on = m_player && m_config.boolean("keep_awake") && !m_player->idle()
                     && !m_player->paused() && m_player->hasVideo();
     m_inhibitor->set(on);
+}
+
+bool App::openSettings()
+{
+    const QString uqctl = QStandardPaths::findExecutable(QStringLiteral("uqctl"));
+    return !uqctl.isEmpty()
+           && QProcess::startDetached(uqctl, {QStringLiteral("settings"), QStringLiteral("reelo")});
 }
 
 void App::refreshLibrary()

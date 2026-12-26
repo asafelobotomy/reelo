@@ -17,6 +17,9 @@
   </developer>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.4.0" date="2026-12-26">
+      <description><p>On uQ the screen stays on while a video plays, F1 lists the keyboard shortcuts, and Ctrl+comma opens the settings.</p></description>
+    </release>
     <release version="0.3.0" date="2026-12-23">
       <description><p>Every button can be reached with the keyboard.</p></description>
     </release>
