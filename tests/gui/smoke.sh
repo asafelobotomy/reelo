@@ -24,7 +24,7 @@ ffmpeg -loglevel error -f lavfi -i "testsrc2=size=640x360:rate=25:duration=20" \
 ffmpeg -loglevel error -f lavfi -i "sine=frequency=220:duration=10" -metadata title="Second" \
     "$work/media/zz-second.opus"
 
-Xvfb :97 -screen 0 1280x800x24 >/dev/null 2>&1 &
+Xvfb :97 -noreset -screen 0 1280x800x24 >/dev/null 2>&1 &
 sleep 1
 eval "$(dbus-launch --sh-syntax)"
 dbus-monitor --session "member='Inhibit'" >"$work/bus" 2>/dev/null &

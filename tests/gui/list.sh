@@ -22,7 +22,7 @@ tone 440 Stranger "$work/media/c.opus"
 printf '#EXTM3U\r\n#EXTINF:30,Beta\r\ndisc 2/b.opus\r\nmissing.opus\r\n#EXTINF:30,Alpha\r\na.opus\r\n' > "$work/media/mix.m3u"
 printf '[playlist]\nFile1=a.opus\nFile2=disc 2/b.opus\nNumberOfEntries=2\n' > "$work/media/mix.pls"
 
-Xvfb :96 -screen 0 1280x800x24 >/dev/null 2>&1 &
+Xvfb :96 -noreset -screen 0 1280x800x24 >/dev/null 2>&1 &
 sleep 1
 eval "$(dbus-launch --sh-syntax)"
 
