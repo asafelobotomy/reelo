@@ -7,6 +7,8 @@
 #include <QVariantList>
 #include <QVariantMap>
 
+#include <optional>
+
 struct mpv_handle;
 struct mpv_render_context;
 
@@ -107,10 +109,12 @@ signals:
 private slots:
     void onEventsSlot() { onEvents(); }
     /// The renderer has its OpenGL context: files can load now (vo=libmpv needs it).
-    void markReady();
+    void markReady(const QString &renderNode);
 
 private:
     void onEvents();
+    /// Before a page plays: yt-dlp prefers what the card drawing the window decodes.
+    void preferDecodable();
     void handleProperty(const char *name, int format, void *data);
     mpv_handle *m_mpv = nullptr;
     bool m_paused = false;
@@ -132,6 +136,8 @@ private:
     bool m_seeking = false;
     bool m_ready = false;
     QString m_pending;
+    QString m_renderNode;   // the card the window is drawn on, "" when it can't be told
+    std::optional<QString> m_formatSort;   // asked once, when the first page plays
     friend class MpvRenderer;
 };
 

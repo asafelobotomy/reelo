@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1 — 2026-12-28
+
+- **Videos from the web come in a format your graphics card can play.** Sites such as YouTube offer the same video in several formats, and the newest, AV1, was picked first even on a card that can't decode it, so the processor did the work and big videos could stutter. reelo now asks the card what it can decode and prefers that at the same size and frame rate. A card that decodes AV1 still gets it, and so does a video that comes in nothing else.
+
 ## 0.5.0 — 2026-12-26
 
 - **Playlist files open as their items.** An .m3u, .m3u8 or .pls file now fills the queue with what it names, so every item shows in the queue and Next, Previous and playing on to the next one work. Before, the whole list was one item. Paths in the list are found from the list's own folder, lists written on Windows or in an old encoding are read too, and items that are missing are left out. A live-stream manifest (.m3u8 from a streaming site) still plays as one video. The Open window offers playlists as well.

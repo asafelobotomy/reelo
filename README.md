@@ -12,7 +12,7 @@ next file in the folder.
 ## What it does
 
 - **Plays anything mpv plays**: local files, folders, and streams or video pages (`https://…`,
-  with yt-dlp for sites like YouTube). Hardware decoding when the card can.
+  with yt-dlp for sites like YouTube). Hardware decoding when the card can, and videos from the web are asked for in a format it decodes.
 - **Start screen**: the newest videos and music in your library folder (`~/Downloads` by default,
   where AV Morning Star and hauler save), one click to play, "Play all" for the lot.
 - **Queue**: opening one file queues the rest of its folder in natural order (`ep2` before

@@ -3,6 +3,8 @@
 | Path | What |
 |---|---|
 | `src/config, media, playlist, library, theme, defaultapp, cli` | `reelo_core`: no window, no mpv. The CLI and `tests/core` use only this |
+| `src/decoders` | What the graphics card decodes (VA-API, libva loaded when asked) and the yt-dlp format order that follows from it |
+| `src/mpvnode, rendernode` | mpv values as Qt values; which card draws the window |
 | `src/mpvobject` | libmpv in a QQuickFramebufferObject (OpenGL render API) and the observed properties |
 | `src/app` | the `App` QML singleton: queue → mpv, settings → mpv options, resume, keep-awake |
 | `src/inhibit` | keep-awake: the portal's Inhibit (idle) first, org.freedesktop.ScreenSaver where no portal answers; `tests/core/tst_inhibit` has stand-ins for both |

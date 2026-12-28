@@ -17,6 +17,9 @@
   </developer>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.5.1" date="2026-12-28">
+      <description><p>Videos from the web come in a format your graphics card can play.</p></description>
+    </release>
     <release version="0.5.0" date="2026-12-26">
       <description><p>Playlist files (.m3u, .m3u8, .pls) open as their items.</p></description>
     </release>
