@@ -1,5 +1,10 @@
 #include "mpvobject.h"
 
+#include "decoders.h"
+#include "mpvnode.h"
+#include "playlist.h"
+#include "rendernode.h"
+
 #include <QGuiApplication>
 #include <QOpenGLContext>
 #include <QOpenGLFramebufferObject>
@@ -12,34 +17,6 @@
 namespace reelo {
 
 namespace {
-
-QVariant fromNode(const mpv_node &n)
-{
-    switch (n.format) {
-    case MPV_FORMAT_STRING:
-        return QString::fromUtf8(n.u.string);
-    case MPV_FORMAT_FLAG:
-        return bool(n.u.flag);
-    case MPV_FORMAT_INT64:
-        return qlonglong(n.u.int64);
-    case MPV_FORMAT_DOUBLE:
-        return n.u.double_;
-    case MPV_FORMAT_NODE_ARRAY: {
-        QVariantList l;
-        for (int i = 0; i < n.u.list->num; ++i)
-            l.append(fromNode(n.u.list->values[i]));
-        return l;
-    }
-    case MPV_FORMAT_NODE_MAP: {
-        QVariantMap m;
-        for (int i = 0; i < n.u.list->num; ++i)
-            m.insert(QString::fromUtf8(n.u.list->keys[i]), fromNode(n.u.list->values[i]));
-        return m;
-    }
-    default:
-        return {};
-    }
-}
 
 void *procAddress(void *, const char *name)
 {
@@ -91,7 +68,8 @@ public:
                 m_ctx = nullptr;
             } else {
                 mpv_render_context_set_update_callback(m_ctx, onRenderUpdate, m_obj);
-                QMetaObject::invokeMethod(m_obj, "markReady", Qt::QueuedConnection);
+                QMetaObject::invokeMethod(m_obj, "markReady", Qt::QueuedConnection,
+                                          Q_ARG(QString, renderNode()));
             }
         }
         return QQuickFramebufferObject::Renderer::createFramebufferObject(size);
@@ -249,8 +227,22 @@ void MpvObject::command(const QVariantList &args)
     mpv_command_async(m_mpv, 0, argv.data());
 }
 
-void MpvObject::markReady()
+void MpvObject::preferDecodable()
 {
+    const QString option = QStringLiteral("ytdl-raw-options");
+    command({"change-list", option, "remove", "format-sort"});
+    // With the processor decoding everything, the card's abilities don't matter.
+    if (get("hwdec").toString() == QLatin1String("no"))
+        return;
+    if (!m_formatSort)
+        m_formatSort = formatSort(cardDecodes(m_renderNode.isEmpty() ? firstRenderNode() : m_renderNode));
+    if (!m_formatSort->isEmpty())
+        command({"change-list", option, "append", "format-sort=" + *m_formatSort});
+}
+
+void MpvObject::markReady(const QString &renderNode)
+{
+    m_renderNode = renderNode;
     m_ready = true;
     if (!m_pending.isEmpty()) {
         const QString p = std::exchange(m_pending, QString());
@@ -270,6 +262,8 @@ void MpvObject::load(const QString &pathOrUrl)
         m_pending = pathOrUrl;
         return;
     }
+    if (Playlist::isStream(pathOrUrl))
+        preferDecodable();
     command({"loadfile", pathOrUrl, "replace"});
     setPaused(false);
 }

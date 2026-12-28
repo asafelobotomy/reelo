@@ -44,6 +44,8 @@ public:
     /// A path, file:// URL or stream URL as reelo plays it: local files absolute, the rest as is.
     /// Empty when it is neither a playable local file nor a URL mpv can open.
     static QString normalise(const QString &input);
+    /// An address rather than a file.
+    static bool isStream(const QString &s);
     /// The playable files of `file`'s folder, `file` included, in natural order.
     static QStringList siblings(const QString &file);
 

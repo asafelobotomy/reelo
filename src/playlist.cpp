@@ -16,7 +16,7 @@ int Playlist::rowCount(const QModelIndex &parent) const
     return parent.isValid() ? 0 : m_items.size();
 }
 
-static bool isStream(const QString &s)
+bool Playlist::isStream(const QString &s)
 {
     return s.contains(QStringLiteral("://")) && !s.startsWith(QStringLiteral("file://"));
 }
